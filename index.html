@@ -12,6 +12,10 @@
 </head>
 <body>
 
+    <!-- OVERLAY FX BACKGROUND (GRID & VIGNETTE) -->
+    <div class="bg-grid-pattern"></div>
+    <div class="bg-vignette"></div>
+
     <!-- CANVAS INTERAKTIF & ANIMASI BACKGROUND -->
     <canvas id="particleCanvas"></canvas>
 
@@ -210,7 +214,7 @@
                     <span>+62 896-9036-1345</span>
                 </a>
 
-                <a href="https://www.linkedin.com/in/anshari-rahman/" target="_blank" class="contact-item glass-card glow-card">
+                <a href="https://www.linkedin.com/in/anshari-rahman-310015422/" target="_blank" class="contact-item glass-card glow-card">
                     <i class="fa-brands fa-linkedin"></i>
                     <span>LinkedIn Profile</span>
                 </a>
@@ -221,7 +225,7 @@
 
     <!-- JAVASCRIPT ANIMASI INTERAKTIF -->
     <script>
-        // --- 1. ANIMASI CANVAS PARTIKEL BINTANG / INTERAKTIF ---
+        // --- 1. ANIMASI CANVAS PARTIKEL BINTANG & AMBIENT ---
         const canvas = document.getElementById('particleCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -233,8 +237,8 @@
         window.addEventListener('resize', resizeCanvas);
 
         const particles = [];
-        const particleCount = 65;
-        const mouse = { x: null, y: null, radius: 120 };
+        const particleCount = 75;
+        const mouse = { x: null, y: null, radius: 140 };
 
         window.addEventListener('mousemove', (e) => {
             mouse.x = e.clientX;
@@ -245,11 +249,12 @@
             constructor() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2.5 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.6;
-                this.speedY = (Math.random() - 0.5) * 0.6;
-                this.color = Math.random() > 0.4 ? 'rgba(181, 148, 16, ' : 'rgba(13, 148, 136, ';
-                this.alpha = Math.random() * 0.6 + 0.2;
+                this.size = Math.random() * 2.2 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                // Warna partikel selaras dengan tema UI Gold & Teal Cyan
+                this.color = Math.random() > 0.5 ? 'rgba(217, 119, 6, ' : 'rgba(20, 184, 166, ';
+                this.alpha = Math.random() * 0.5 + 0.2;
             }
 
             update() {
@@ -259,15 +264,14 @@
                 if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
 
-                // Interaksi Mouse
                 if (mouse.x && mouse.y) {
                     let dx = mouse.x - this.x;
                     let dy = mouse.y - this.y;
                     let distance = Math.sqrt(dx * dx + dy * dy);
                     if (distance < mouse.radius) {
                         let force = (mouse.radius - distance) / mouse.radius;
-                        this.x -= (dx / distance) * force * 3;
-                        this.y -= (dy / distance) * force * 3;
+                        this.x -= (dx / distance) * force * 2.5;
+                        this.y -= (dy / distance) * force * 2.5;
                     }
                 }
             }
@@ -287,17 +291,16 @@
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             
-            // Hubungkan partikel terdekat dengan garis tipis
             for (let a = 0; a < particles.length; a++) {
                 for (let b = a; b < particles.length; b++) {
                     let dx = particles[a].x - particles[b].x;
                     let dy = particles[a].y - particles[b].y;
                     let distance = Math.sqrt(dx * dx + dy * dy);
 
-                    if (distance < 110) {
-                        let opacity = 1 - (distance / 110);
-                        ctx.strokeStyle = `rgba(181, 148, 16, ${opacity * 0.15})`;
-                        ctx.lineWidth = 0.8;
+                    if (distance < 115) {
+                        let opacity = (1 - (distance / 115)) * 0.18;
+                        ctx.strokeStyle = `rgba(181, 148, 16, ${opacity})`;
+                        ctx.lineWidth = 0.7;
                         ctx.beginPath();
                         ctx.moveTo(particles[a].x, particles[a].y);
                         ctx.lineTo(particles[b].x, particles[b].y);
@@ -324,10 +327,10 @@
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
 
-                const rotateX = ((y - centerY) / centerY) * -7;
-                const rotateY = ((x - centerX) / centerX) * 7;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
 
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
             });
 
             card.addEventListener('mouseleave', () => {
